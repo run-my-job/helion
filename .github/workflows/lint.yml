@@ -1,15 +1,9 @@
 name: Lint
 
-on:
-  pull_request:
-  push:
-    branches:
-      - main
-      - release/*
-
+on: push
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     defaults:
       run:
         shell: bash -l {0}
@@ -32,7 +26,8 @@ jobs:
             ~/.conda/pkgs
             ~/.cache/pip
             ~/miniconda/envs/torch27
-          key: ${{ runner.os }}-deps-${{ hashFiles('.github/workflows/lint.yml') }}
+          key: ${{ runner.os }}-deps-${{ hashFiles('.github/workflows/lint.yml')
+            }}
           restore-keys: |
             ${{ runner.os }}-deps-
 
